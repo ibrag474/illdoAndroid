@@ -25,7 +25,6 @@ class StateMachine<T : State<T, E>, E>(initial: T) {
     fun transition(event: E) {
         state = state.reduce(event)
     }
-
 }
 
 typealias OnStateUpdate<T> = (boundState: T?, newState: T) -> Unit
