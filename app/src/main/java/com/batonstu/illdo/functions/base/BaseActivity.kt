@@ -35,7 +35,6 @@ abstract class BaseActivity : DaggerAppCompatActivity(), HasControllerInjector {
         }
     }
 
-
     override fun onBackPressed() {
         val router = rootRouter
         if (router != null) {

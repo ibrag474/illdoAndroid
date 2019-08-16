@@ -56,5 +56,4 @@ abstract class BaseController : RxController(), LayoutContainer {
     open fun onInitialCreate() {}
     open fun onViewCreated(view: View) {}
     open fun postViewCreated(view: View) {}
-
 }

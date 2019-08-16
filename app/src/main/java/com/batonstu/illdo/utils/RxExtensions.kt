@@ -6,7 +6,7 @@ import com.trafi.state.OnStateUpdate
 import com.trafi.state.State
 import com.trafi.state.StateListener
 import com.trafi.state.StateMachine
-import io.reactivex.*
+import io.reactivex.Observable
 
 fun <T : State<T, E>, E> StateMachine<T, E>.subscribeWithRx(
     rxController: RxController,

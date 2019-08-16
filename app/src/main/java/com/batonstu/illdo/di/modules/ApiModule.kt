@@ -2,15 +2,19 @@ package com.batonstu.illdo.di.modules
 
 import android.content.Context
 import com.batonstu.illdo.api.AppService
+import com.batonstu.illdo.api.LoginService
 import com.batonstu.illdo.di.scopes.AppScope
+import com.batonstu.illdo.utils.PreferenceUtils
 import dagger.Module
 import dagger.Provides
+import okhttp3.Interceptor
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
-import javax.inject.Singleton
 import retrofit2.Retrofit
 import retrofit2.adapter.rxjava2.RxJava2CallAdapterFactory
 import retrofit2.converter.moshi.MoshiConverterFactory
+import javax.inject.Singleton
+import com.batonstu.illdo.BuildConfig
 
 @Module
 class ApiModule {
@@ -21,11 +25,17 @@ class ApiModule {
     @AppScope
     fun provideOkhttpClient(context: Context): OkHttpClient {
         val client = OkHttpClient.Builder()
+        client.addInterceptor(getHeaderInterceptor(context))
         val interceptor = HttpLoggingInterceptor()
         interceptor.level = HttpLoggingInterceptor.Level.BODY
         client.addInterceptor(interceptor)
         return client.build()
     }
+
+    @Provides
+    @AppScope
+    fun provideLoginService(okhttpClient: OkHttpClient): LoginService =
+        provideRetrofit(okhttpClient).create(LoginService::class.java)
 
     @Provides
     @AppScope
@@ -42,5 +52,19 @@ class ApiModule {
             .addCallAdapterFactory(RxJava2CallAdapterFactory.create())
             .baseUrl(base_url)
             .build()
+    }
+
+    private fun getHeaderInterceptor(context: Context): Interceptor {
+        return Interceptor { chain ->
+            val requestBuilder = chain.request().newBuilder()
+            requestBuilder.header("Content-Type", "application/json")
+            requestBuilder.header("Accept", "application/json")
+            requestBuilder.header("X-Device-Type", "Android")
+            requestBuilder.header("X-App-Version", BuildConfig.VERSION_NAME)
+            PreferenceUtils.getToken(context)?.let {
+                requestBuilder.header("Token", it)
+            }
+            chain.proceed(requestBuilder.build())
+        }
     }
 }
