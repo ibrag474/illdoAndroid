@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools" android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <ImageView
+        android:id="@+id/itemJobPicture"
+        android:layout_width="120dp"
+        android:layout_height="120dp"
+        android:src="@drawable/ic_job_default"
+        android:layout_marginStart="10dp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"/>
+
+    <TextView
+        android:id="@+id/itemJobTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Job title"
+        android:layout_marginTop="7dp"
+        style="@style/H2Dark"
+        app:layout_constraintTop_toTopOf="@+id/itemJobPicture"
+        app:layout_constraintStart_toStartOf="@+id/itemJobDescription"/>
+
+    <TextView
+        android:id="@+id/itemJobDescription"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Lorem Ipsum is simply dummy text of the printing and typesetting industry."
+        android:maxEms="13"
+        style="@style/RegularText"
+        app:layout_constraintTop_toBottomOf="@+id/itemJobTitle"
+        app:layout_constraintStart_toEndOf="@+id/itemJobPicture"
+        app:layout_constraintEnd_toEndOf="parent"/>
+
+    <TextView
+        android:id="@+id/itemJobWage"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        style="@style/H2Dark"
+        android:text="50 Eur"
+        app:layout_constraintTop_toBottomOf="@+id/itemJobDescription"
+        app:layout_constraintStart_toStartOf="@+id/itemJobDescription"/>
+
+    <TextView
+        android:id="@+id/itemJobLocationCity"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Vilnius"
+        android:layout_marginTop="9dp"
+        android:layout_marginStart="20dp"
+        style="@style/H4Dark"
+        app:layout_constraintStart_toEndOf="@+id/itemJobWage"
+        app:layout_constraintTop_toBottomOf="@+id/itemJobDescription"/>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
