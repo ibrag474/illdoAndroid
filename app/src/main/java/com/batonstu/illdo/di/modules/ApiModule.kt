@@ -1,6 +1,8 @@
 package com.batonstu.illdo.di.modules
 
 import android.content.Context
+import android.content.Intent
+import androidx.core.content.ContextCompat.startActivity
 import com.batonstu.illdo.api.AppService
 import com.batonstu.illdo.api.LoginService
 import com.batonstu.illdo.di.scopes.AppScope
@@ -15,6 +17,7 @@ import retrofit2.adapter.rxjava2.RxJava2CallAdapterFactory
 import retrofit2.converter.moshi.MoshiConverterFactory
 import javax.inject.Singleton
 import com.batonstu.illdo.BuildConfig
+import com.batonstu.illdo.LoginActivity
 
 @Module
 class ApiModule {
@@ -26,6 +29,7 @@ class ApiModule {
     fun provideOkhttpClient(context: Context): OkHttpClient {
         val client = OkHttpClient.Builder()
         client.addInterceptor(getHeaderInterceptor(context))
+        client.addInterceptor(getUnauthorizedErrorInterceptor(context))
         val interceptor = HttpLoggingInterceptor()
         interceptor.level = HttpLoggingInterceptor.Level.BODY
         client.addInterceptor(interceptor)
@@ -65,6 +69,18 @@ class ApiModule {
                 requestBuilder.header("Token", it)
             }
             chain.proceed(requestBuilder.build())
+        }
+    }
+    private fun getUnauthorizedErrorInterceptor(context: Context): Interceptor {
+        return Interceptor { chain ->
+            val request = chain.request()
+            val response = chain.proceed(request)
+            if (response.code() == 401) {
+                PreferenceUtils.deleteToken(context)
+                val intent = Intent(context, LoginActivity::class.java)
+                startActivity(context, intent, null)
+            }
+            response
         }
     }
 }

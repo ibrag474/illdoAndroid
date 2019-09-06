@@ -17,4 +17,9 @@ object PreferenceUtils {
         val pref = PreferenceManager.getDefaultSharedPreferences(context)
         pref.edit().putString(TOKEN, token).apply()
     }
+
+    fun deleteToken(context: Context) {
+        val pref = PreferenceManager.getDefaultSharedPreferences(context)
+        pref.edit().remove(TOKEN).apply()
+    }
 }
