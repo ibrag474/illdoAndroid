@@ -41,7 +41,7 @@ class JobsController : BaseController() {
                 adapter.updateItems(listToDisplayableItem(newState.jobsSearchResult))
             }
             when (newState.command) {
-                is SearchJobs -> searchJobs(JobsSearchRequest(tags = listOf("floor", "wash")))
+                is SearchJobs -> searchJobs(JobsSearchRequest(tags = listOf("expensiveCar", "robbery", "illegal")))
             }
         }
         machine.transition(TappedSearchJobs)

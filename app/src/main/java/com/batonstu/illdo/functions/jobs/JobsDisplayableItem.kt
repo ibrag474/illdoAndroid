@@ -11,7 +11,7 @@ import java.text.DecimalFormat
 
 class JobsDisplayableItem(
     private val item: JobsModel,
-    private val onClick: ((String) -> Unit)
+    private val clickCallback: ((String) -> Unit)
 ) : DisplayableItem {
 
     private var formatter = DecimalFormat("0.00")
@@ -32,7 +32,7 @@ class JobsDisplayableItem(
             itemJobDescription.text = item.description
             itemJobLocationCity.text = item.location.city
             itemJobWage.text = "${formatter.format(item.wage.amount)} ${item.wage.currency}"
-            onClick { onClick?.invoke(this@JobsDisplayableItem.item.id) }
+            onClick { clickCallback(item.id) }
         }
     }
 }
