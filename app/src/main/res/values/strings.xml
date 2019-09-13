@@ -2,5 +2,6 @@
     <string name="app_name">Illdo</string>
 
     <string name="jobs_title">Jobs</string>
+    <string name="jobs_filter_field_hint">#tags</string>
 
 </resources>

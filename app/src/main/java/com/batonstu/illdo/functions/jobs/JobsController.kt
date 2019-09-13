@@ -19,6 +19,8 @@ import com.batonstu.illdo.functions.jobs.JobsState.Event.*
 import com.batonstu.illdo.functions.jobs.JobsState.Command.*
 import com.batonstu.illdo.utils.adapter.DisplayableItem
 import com.batonstu.illdo.utils.subscribeWithRx
+import com.jakewharton.rxbinding3.widget.textChanges
+import java.util.concurrent.TimeUnit
 
 class JobsController : BaseController() {
     override var layoutId: Int = R.layout.controller_jobs
@@ -30,9 +32,17 @@ class JobsController : BaseController() {
 
     private val adapter = DelegateAdapter()
 
+    @SuppressLint("CheckResult")
     override fun onViewCreated(view: View) {
         jobsList.adapter = adapter
         jobsList.layoutManager = LinearLayoutManager(applicationContext)
+        jobsTagInput.textChanges()
+            .skipInitialValue()
+            .debounce(3000, TimeUnit.MILLISECONDS)
+            .observeOn(AndroidSchedulers.mainThread())
+            .subscribe {
+                machine.transition(TypedTags(it.toString()))
+            }
     }
 
     override fun postViewCreated(view: View) {
@@ -41,10 +51,10 @@ class JobsController : BaseController() {
                 adapter.updateItems(listToDisplayableItem(newState.jobsSearchResult))
             }
             when (newState.command) {
-                is SearchJobs -> searchJobs(JobsSearchRequest(tags = listOf("expensiveCar", "robbery", "illegal")))
+                /* JobsSearchRequest(tags = listOf("expensiveCar", "robbery", "illegal") */
+                is SearchJobs -> searchJobs(JobsSearchRequest(tags = newState.command.tags))
             }
         }
-        machine.transition(TappedSearchJobs)
     }
 
     private fun listToDisplayableItem(array: List<JobsModel>): List<DisplayableItem> {

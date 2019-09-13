@@ -9,7 +9,6 @@ data class JobsSearchResponse(
 data class JobsModel(
     val wage: Wage,
     val location: Location,
-    val tags: List<String>,
     @field:Json(name = "_id") val id: String,
     val title: String,
     val description: String
